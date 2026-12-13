@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#060c1f">
-<title>STUDY ORBIT</title>
+<title>STUDY ORBIT RWA</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -30,33 +30,41 @@ body{
  opacity:.8;
 }
 
-/* TOP HEADER: STUDY ORBIT LEFT, 🐼 RIGHT */
-.top-header{
- position:fixed;top:0;left:0;right:0;z-index:50;
- height:64px;padding:0 18px;
+/* TOP BAR ABOVE HEADER: STUDY ORBIT RWA LEFT, 🐼 RIGHT */
+.orbit-top-bar{
+ position:fixed;top:0;left:0;right:0;z-index:250;
+ height:56px;padding:0 16px;
  display:flex;align-items:center;justify-content:space-between;
- background:rgba(8,12,24,.95);
- backdrop-filter:blur(12px);
- border-bottom:1px solid rgba(148,163,184,.14);
+ background:#070c1a;
+ border-bottom:1px solid rgba(245,196,92,.28);
+ box-shadow:0 6px 20px rgba(0,0,0,.55);
 }
-.brand-title{
- font-size:20px;font-weight:900;letter-spacing:1.1px;
+.orbit-top-title{
+ font-size:17px;font-weight:900;letter-spacing:1px;
  text-transform:uppercase;color:#ffffff;
 }
-.right-panda{
- width:42px;height:42px;border-radius:50%;
- display:grid;place-items:center;font-size:22px;
- background:rgba(255,255,255,.05);
- border:1.5px solid rgba(245,196,92,.55);
- box-shadow:0 0 16px rgba(245,196,92,.22);
+.orbit-top-panda{
+ width:38px;height:38px;border-radius:50%;
+ display:grid;place-items:center;font-size:21px;
+ background:rgba(255,255,255,.06);
+ border:1.5px solid rgba(245,196,92,.65);
+ box-shadow:0 0 14px rgba(245,196,92,.25);
  cursor:pointer;
 }
 
+/* TARGET SITE FRAME BELOW STUDY ORBIT RWA BAR */
+.site-frame{
+ position:fixed;top:56px;left:0;right:0;bottom:0;
+ width:100%;height:calc(100vh - 56px);
+ border:0;display:none;background:#090b10;z-index:10;
+}
+.site-frame.show{display:block}
+
 /* SPLASH & TAP GATE */
 #splashGate{
- position:fixed;inset:0;z-index:100;
+ position:fixed;inset:0;z-index:150;
  display:flex;align-items:center;justify-content:center;
- padding:78px 24px 24px;text-align:center;
+ padding:72px 24px 24px;text-align:center;
  transition:opacity .35s ease,visibility .35s ease;
 }
 #splashGate.hide{opacity:0;visibility:hidden;pointer-events:none}
@@ -155,7 +163,7 @@ body{
 
 /* WHATSAPP POPUP MODAL */
 .wa-backdrop{
- position:fixed;inset:0;z-index:300;
+ position:fixed;inset:0;z-index:350;
  display:none;align-items:center;justify-content:center;
  padding:20px;
  background:rgba(0,0,0,.62);
@@ -225,10 +233,10 @@ body{
 
 <div class="net-bg"></div>
 
-<!-- TOP BAR: STUDY ORBIT LEFT, 🐼 RIGHT -->
-<header class="top-header">
- <div class="brand-title">STUDY ORBIT</div>
- <button class="right-panda" type="button" onclick="openWhatsAppPopup()" title="Join WhatsApp Channel">🐼</button>
+<!-- TOP BAR ABOVE SITE HEADER: STUDY ORBIT RWA LEFT, 🐼 RIGHT -->
+<header class="orbit-top-bar">
+ <div class="orbit-top-title">STUDY ORBIT RWA</div>
+ <button class="orbit-top-panda" type="button" onclick="openWhatsAppPopup()" title="Join WhatsApp Channel">🐼</button>
 </header>
 
 <!-- SPLASH & TAP TO START GATE -->
@@ -260,10 +268,13 @@ body{
  </div>
 </div>
 
+<!-- EMBEDDED TARGET PAGE -->
+<iframe class="site-frame" id="siteFrame" title="STUDY ORBIT RWA"></iframe>
+
 <!-- WHATSAPP CHANNEL POPUP -->
 <div class="wa-backdrop" id="waBackdrop">
  <div class="wa-modal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
-  <button class="wa-close" type="button" onclick="continueToTarget()" aria-label="Close">✕</button>
+  <button class="wa-close" type="button" onclick="showSiteInsideFrame()" aria-label="Close">✕</button>
 
   <div class="wa-icon-circle">
    <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -274,11 +285,11 @@ body{
   <h2 id="waModalTitle">Join our WhatsApp Channel</h2>
   <p>Get new lectures, notes and important updates here first.</p>
 
-  <a class="wa-join-btn" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener" onclick="continueToTargetAfterDelay()">
+  <a class="wa-join-btn" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener" onclick="showSiteInsideFrame()">
    Join Channel
   </a>
 
-  <button class="wa-later-btn" type="button" onclick="continueToTarget()">Maybe later</button>
+  <button class="wa-later-btn" type="button" onclick="showSiteInsideFrame()">Maybe later</button>
  </div>
 </div>
 
@@ -289,15 +300,12 @@ function openWhatsAppPopup() {
  document.getElementById("waBackdrop").classList.add("show");
 }
 
-function continueToTarget() {
+function showSiteInsideFrame() {
+ const frame = document.getElementById("siteFrame");
  document.getElementById("waBackdrop").classList.remove("show");
- window.location.replace(TARGET_URL);
-}
-
-function continueToTargetAfterDelay() {
- setTimeout(() => {
-  window.location.href = TARGET_URL;
- }, 350);
+ frame.src = TARGET_URL;
+ frame.classList.add("show");
+ document.getElementById("splashGate").classList.add("hide");
 }
 
 function handleTapToStart() {
